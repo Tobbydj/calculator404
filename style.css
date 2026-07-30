@@ -1,0 +1,113 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#000;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+
+}
+
+.calculator{
+    width:500px;
+    background:#000000;
+    padding:10px;
+}
+
+.top-icons{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:25px;
+}
+
+.circle{
+    width:52px;
+    height:52px;
+    border-radius:50%;
+    border:none;
+    background:#202020;
+    color:#fff;
+    font-size:22px;
+}
+
+.display{
+    height:130px;
+    display:flex;
+    justify-content:flex-end;
+    align-items:flex-end;
+    padding-right:10px;
+}
+
+.display span{
+    color:white;
+    font-size:90px;
+    font-weight:300;
+}
+
+
+button{
+    height:70px;
+    border:none;
+    border-radius:35px;
+    background:#1f1f1f;
+    color:rgb(241, 231, 231);
+    font-size:30px;
+    cursor:pointer;
+}
+
+button:hover{
+    opacity:.9;
+}
+
+.gray{
+    background:#666;
+}
+
+.orange{
+    background:#f5a623;
+    color:white;
+    font-size:40px;
+}
+
+.wide{
+    grid-column:span 1;
+    
+}
+
+/* Scientific rows */
+
+.buttons button:nth-child(-n+30){
+    height:58px;
+    font-size:22px;
+    border-radius:29px;
+}
+
+/* Normal numbers */
+
+.buttons button:nth-child(n+35){
+    height:76px;
+    font-size:36px;
+}
+
+/* Operators */
+
+.orange{
+    border-radius:38px;
+}
+.sce{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:14px;
+    margin-bottom: 15px;
+}
+.normal{
+   display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px; 
+}

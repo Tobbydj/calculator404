@@ -1,151 +1,674 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>iPhone Calculator UI</title>
-    <link rel="stylesheet" href="styleee.css">
-</head>
-<body>
- <style>
-        boby{
-            background: #000;
-            color: white;
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-            margin: 0;
-            padding: 20px;
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Currency Calculator</title>
+
+    <link rel="stylesheet"
+          href="styleee.css">
+
+    <style>
+
+        /* =========================
+           CONVERTER
+        ========================= */
+
+        .converter-area {
+            width: 100%;
+            max-width: 420px;
+            margin: 15px auto 0;
+            text-align: center;
         }
-        .top-icon{
-       display: flex;
-       justify-content:space-between ;
-       align-items: center;
-       max-width: 400px;
-       margin: 0 auto;
-       position: relative;        
-        }
-        .circle{
-            background-color: #2a2a2a;
-            border: none;
-            border-radius: 19px;
-            width: 40px;
-            height: 40px;
-            color: white;
-            font-size: 18px;
-            cursor: pointer;
-        }
-        .popup{
-            display: none;
-            position: absolute;
-            top: 50px;
-            right: 0;
-            background: #6f6f76;
-            border-radius: 16px;
-            padding: 8px 0;
-            width: 200px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
-            z-index: 10;
-        }
-        .popup.show{
-            display: block;
-        }
-        .popup-item{
-            padding: 12px 16px;
+
+        .currency-row {
             display: flex;
             align-items: center;
+            justify-content: center;
             gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .currency-row select {
+            width: 145px;
+            height: 42px;
+            padding: 0 10px;
+            border: none;
+            border-radius: 12px;
+            background: #3a3a3c;
+            color: white;
+            font-size: 14px;
+            outline: none;
             cursor: pointer;
+        }
+
+        #swapButton {
+            width: 42px;
+            height: 42px;
+            border: none;
+            border-radius: 50%;
+            background: #3a3a3c;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        #swapButton:active {
+            transform: scale(0.95);
+        }
+
+        #convertButton {
+            border: none;
+            border-radius: 14px;
+            padding: 14px 25px;
+            background: #ff9500;
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        #convertButton:active {
+            transform: scale(0.97);
+        }
+
+        #rateStatus {
+            min-height: 20px;
+            margin-top: 8px;
+            color: #999;
+            font-size: 12px;
+        }
+
+
+        /* =========================
+           MAIN DISPLAY
+        ========================= */
+
+        .display {
+            width: 100%;
+            max-width: 420px;
+            min-height: 80px;
+            margin: 25px auto 0;
+            text-align: right;
+            font-size: 65px;
+            overflow: hidden;
+        }
+
+        #inputdisplay {
+            display: block;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+
+        /* =========================
+           CONVERTED DISPLAY
+        ========================= */
+
+        .converted-display {
+            width: 100%;
+            max-width: 420px;
+            min-height: 65px;
+            margin: 0 auto 20px;
+            text-align: right;
+            font-size: 42px;
+            overflow: hidden;
+        }
+
+        #outputDisplay {
+            display: block;
+            color: #b8b8bd;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+
+        /* =========================
+           BUTTONS
+        ========================= */
+
+        .buttons {
+            width: 100%;
+            max-width: 420px;
+            margin: 0 auto;
+        }
+
+        .normal {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .normal button {
+            height: 65px;
+            border: none;
+            border-radius: 50%;
+            background: #333336;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .normal button:active {
+            transform: scale(0.95);
+        }
+
+        .normal .gray {
+            background: #a5a5a5;
+            color: black;
+        }
+
+        .normal .orange {
+            background: #ff9500;
+            color: white;
+        }
+
+
+        /* =========================
+           HISTORY PANEL
+        ========================= */
+
+        .history-panel {
+
+            position: fixed;
+
+            top: 0;
+            left: 0;
+
+            width: 100%;
+            max-width: 420px;
+
+            height: 100vh;
+
+            background: #1c1c1e;
+
+            z-index: 1000;
+
+            transform: translateX(-100%);
+
+            transition:
+                transform 0.25s ease;
+
+            box-sizing: border-box;
+
+            padding: 25px;
+
+            overflow-y: auto;
+
+        }
+
+
+        .history-panel.open {
+
+            transform: translateX(0);
+
+        }
+
+
+        .history-header {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .history-header h2 {
+
+            color: white;
+
+            margin: 0;
+
+            font-size: 24px;
+
+        }
+
+
+        #closeHistory {
+
+            width: 40px;
+
+            height: 40px;
+
+            border: none;
+
+            border-radius: 50%;
+
+            background: #3a3a3c;
+
+            color: white;
+
+            font-size: 20px;
+
+            cursor: pointer;
+
+        }
+
+
+        #clearHistory {
+
+            border: none;
+
+            background: transparent;
+
+            color: #ff9500;
+
+            font-size: 15px;
+
+            cursor: pointer;
+
+        }
+
+
+        .history-item {
+
+            padding: 15px 0;
+
+            border-bottom:
+                1px solid #3a3a3c;
+
+            text-align: right;
+
+        }
+
+
+        .history-expression {
+
+            color: #999;
+
             font-size: 16px;
 
         }
-        .popup-item:hover{
-            background: #9b9ba5;
-            
+
+
+        .history-result {
+
+            color: white;
+
+            font-size: 25px;
+
+            margin-top: 5px;
+
         }
-        .check{margin-left: auto;}
-        .divider{
-            height: 1px;
-            background: #3a3a3c;
-            margin: 6px 0;
+
+
+        .no-history {
+
+            color: #777;
+
+            text-align: center;
+
+            margin-top: 50px;
+
         }
-        .display{
-            font-size: 80px;
-            text-align: right;
-            max-width: 400px;
-            margin: 40px auto;
+
+
+        /* =========================
+           HISTORY OVERLAY
+        ========================= */
+
+        .history-overlay {
+
+            position: fixed;
+
+            inset: 0;
+
+            background:
+                rgba(0, 0, 0, 0.45);
+
+            z-index: 999;
+
+            display: none;
+
         }
+
+
+        .history-overlay.show {
+
+            display: block;
+
+        }
+
     </style>
+
+</head>
+
+
+<body>
+
+
 <div class="calculator">
 
-   <div class="top-icons">
-        <button class="circle">☰</button>
-    
-        <button class="circle" onclick="togglePopup()">🧮</button>
-        
+
+    <!-- =========================
+         TOP ICONS
+    ========================= -->
+
+    <div class="top-icons">
+
+
+        <!-- HISTORY -->
+
+        <button class="circle"
+                id="historyButton"
+                type="button">
+
+            ☰
+
+        </button>
+
+
+        <!-- CALCULATOR MODE MENU -->
+
+        <button class="circle"
+                onclick="togglePopup()">
+
+            🧮
+
+        </button>
+
+
     </div>
-    <div class="popup" id="popupMenu">
+
+
+    <!-- =========================
+         MODE POPUP
+    ========================= -->
+
+    <div class="popup"
+         id="popupMenu">
+
+
         <a href="index2.html">
-        <div class="popup-item">~ Basic</div>
+
+            <div class="popup-item">
+
+                ~ Basic
+
+            </div>
+
         </a>
+
+
         <a href="index.html">
-<div class="popup-item">f(x) Scientific</div>
+
+            <div class="popup-item">
+
+                f(x) Scientific
+
+            </div>
+
         </a>
-<div class="divider"></div>
-<a href="index3.html">
-<div class="popup-item">⇄ convert</div>
-</a>
+
+
+        <div class="divider"></div>
+
+
+        <a href="index3.html">
+
+            <div class="popup-item">
+
+                ⇄ Convert
+
+            </div>
+
+        </a>
+
+
     </div>
+
+
+    <!-- =========================
+         CURRENCY SELECTORS
+    ========================= -->
+
+    <div class="converter-area">
+
+
+        <div class="currency-row">
+
+
+            <select id="fromCurrency">
+            </select>
+
+
+            <button id="swapButton"
+                    type="button">
+
+                ↔
+
+            </button>
+
+
+            <select id="toCurrency">
+            </select>
+
+
+        </div>
+
+
+        <button id="convertButton"
+                type="button">
+
+            ⇄ Convert
+
+        </button>
+
+
+        <div id="rateStatus"></div>
+
+
+    </div>
+
+
+    <!-- =========================
+         MAIN DISPLAY
+    ========================= -->
 
     <div class="display">
-        <span>0</span>
+
+        <span id="inputdisplay">
+            0
+        </span>
+
     </div>
-<div class="divider"><button class="low">⇄ </button></div>
+
+
+    <!-- =========================
+         CONVERTED DISPLAY
+    ========================= -->
+
+    <div class="converted-display">
+
+        <span id="outputDisplay">
+            0
+        </span>
+
+    </div>
+
+
+    <!-- =========================
+         CALCULATOR BUTTONS
+    ========================= -->
 
     <div class="buttons">
- <div class="display">
-        <span>0</span>
+
+
+        <div class="normal">
+
+
+            <button class="gray">
+                ⌫
+            </button>
+
+
+            <button class="gray">
+                AC
+            </button>
+
+
+            <button class="gray">
+                %
+            </button>
+
+
+            <button class="orange">
+                ÷
+            </button>
+
+
+            <button>
+                7
+            </button>
+
+            <button>
+                8
+            </button>
+
+            <button>
+                9
+            </button>
+
+            <button class="orange">
+                ×
+            </button>
+
+
+            <button>
+                4
+            </button>
+
+            <button>
+                5
+            </button>
+
+            <button>
+                6
+            </button>
+
+            <button class="orange">
+                −
+            </button>
+
+
+            <button>
+                1
+            </button>
+
+            <button>
+                2
+            </button>
+
+            <button>
+                3
+            </button>
+
+            <button class="orange">
+                +
+            </button>
+
+
+            <button>
+                ±
+            </button>
+
+            <button>
+                0
+            </button>
+
+            <button>
+                .
+            </button>
+
+            <button class="orange">
+                =
+            </button>
+
+
+        </div>
+
     </div>
-<div class="normal">
-        <button class="gray wide">⌫</button>
-        <button class="gray wide">AC</button>
-        <button class="gray wide">%</button>
-        <button class="orange">÷</button>
 
-        <button>7</button>
-        <button>8</button>
-        <button>9</button>
-        <button class="orange">×</button>
 
-        <button>4</button>
-        <button>5</button>
-        <button>6</button>
-        <button class="orange">−</button>
-
-        <button>1</button>
-        <button>2</button>
-        <button>3</button>
-        <button class="orange">+</button>
-
-        <button>±</button>
-        <button>0</button>
-        <button>.</button>
-        <button class="orange">=</button>
 </div>
+
+
+<!-- =========================
+     HISTORY OVERLAY
+========================= -->
+
+<div class="history-overlay"
+     id="historyOverlay">
+</div>
+
+
+<!-- =========================
+     HISTORY PANEL
+========================= -->
+
+<div class="history-panel"
+     id="historyPanel">
+
+
+    <div class="history-header">
+
+
+        <h2>
+            History
+        </h2>
+
+
+        <button id="closeHistory"
+                type="button">
+
+            ✕
+
+        </button>
+
+
     </div>
 
-</div>
-<script>
-        function togglePopup(){
-            document.getElementById("popupMenu").classList.toggle("show");
 
-        }
-        //close when clicking outside
-        document.addEventListener('click',function(e){
-            if(!e.target.closest('.circle')
-        && !e.target.closest('.popup')) {
-    document.getElementById("popupMenu").classList.remove("show");
-}
-} );
-    </script>
+    <button id="clearHistory"
+            type="button">
+
+        Clear History
+
+    </button>
+
+
+    <div id="historyList">
+
+
+        <p class="no-history">
+
+            No calculations yet
+
+        </p>
+
+
+    </div>
+
+
+</div>
+
+
+<script src="pop.js"></script>
+
+<script src="converter.js"></script>
+
 
 </body>
+
 </html>

@@ -1,149 +1,642 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
     <title>iPhone Calculator UI</title>
-    <link rel="stylesheet" href="stylee.css">
-</head>
-<body>
- <style>
-        boby{
+
+    <link rel="stylesheet"
+          href="stylee.css">
+
+    <style>
+
+        body {
             background: #000;
             color: white;
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            font-family: system-ui,
+                -apple-system,
+                BlinkMacSystemFont,
+                'Segoe UI',
+                Roboto,
+                Oxygen,
+                Ubuntu,
+                Cantarell,
+                'Open Sans',
+                'Helvetica Neue',
+                sans-serif;
+
             margin: 0;
             padding: 20px;
         }
-        .top-icon{
-       display: flex;
-       justify-content:space-between ;
-       align-items: center;
-       max-width: 400px;
-       margin: 0 auto;
-       position: relative;        
+
+
+        .top-icons {
+
+            display: flex;
+
+            justify-content:
+                space-between;
+
+            align-items: center;
+
+            max-width: 400px;
+
+            margin: 0 auto;
+
+            position: relative;
+
         }
-        .circle{
+
+
+        .circle {
+
             background-color: #2a2a2a;
+
             border: none;
+
             border-radius: 19px;
+
             width: 40px;
+
             height: 40px;
+
             color: white;
+
             font-size: 18px;
+
             cursor: pointer;
+
         }
-        .popup{
+
+
+        .popup {
+
             display: none;
+
             position: absolute;
+
             top: 50px;
+
             right: 0;
+
             background: #6f6f76;
+
             border-radius: 16px;
+
             padding: 8px 0;
+
             width: 200px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+
+            box-shadow:
+                0 8px 24px
+                rgba(0, 0, 0, 0.6);
+
             z-index: 10;
+
         }
-        .popup.show{
+
+
+        .popup.show {
             display: block;
         }
-        .popup-item{
+
+
+        .popup-item {
+
             padding: 12px 16px;
+
             display: flex;
+
             align-items: center;
+
             gap: 10px;
+
             cursor: pointer;
+
             font-size: 16px;
 
         }
-        .popup-item:hover{
+
+
+        .popup-item:hover {
             background: #9b9ba5;
-            
         }
-        .check{margin-left: auto;}
-        .divider{
+
+
+        .divider {
+
             height: 1px;
+
             background: #3a3a3c;
+
             margin: 6px 0;
+
         }
-        .display{
+
+
+        .display {
+
             font-size: 80px;
+
             text-align: right;
+
             max-width: 400px;
+
             margin: 40px auto;
+
+            overflow: hidden;
+
         }
+
+
+        /* =========================
+           HISTORY PANEL
+        ========================= */
+
+        .history-panel {
+
+            position: fixed;
+
+            top: 0;
+
+            left: 0;
+
+            width: 100%;
+
+            max-width: 420px;
+
+            height: 100vh;
+
+            background: #1c1c1e;
+
+            z-index: 1000;
+
+            transform:
+                translateX(-100%);
+
+            transition:
+                transform 0.25s ease;
+
+            box-sizing: border-box;
+
+            padding: 25px;
+
+            overflow-y: auto;
+
+        }
+
+
+        .history-panel.open {
+
+            transform:
+                translateX(0);
+
+        }
+
+
+        .history-header {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content:
+                space-between;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .history-header h2 {
+
+            color: white;
+
+            margin: 0;
+
+            font-size: 24px;
+
+        }
+
+
+        #closeHistory {
+
+            width: 40px;
+
+            height: 40px;
+
+            border: none;
+
+            border-radius: 50%;
+
+            background: #3a3a3c;
+
+            color: white;
+
+            font-size: 20px;
+
+            cursor: pointer;
+
+        }
+
+
+        #clearHistory {
+
+            border: none;
+
+            background: transparent;
+
+            color: #ff9500;
+
+            font-size: 15px;
+
+            cursor: pointer;
+
+        }
+
+
+        .history-item {
+
+            padding: 15px 0;
+
+            border-bottom:
+                1px solid #3a3a3c;
+
+            text-align: right;
+
+        }
+
+
+        .history-expression {
+
+            color: #999;
+
+            font-size: 16px;
+
+        }
+
+
+        .history-result {
+
+            color: white;
+
+            font-size: 25px;
+
+            margin-top: 5px;
+
+        }
+
+
+        .no-history {
+
+            color: #777;
+
+            text-align: center;
+
+            margin-top: 50px;
+
+        }
+
+
+        .history-overlay {
+
+            position: fixed;
+
+            inset: 0;
+
+            background:
+                rgba(0, 0, 0, 0.45);
+
+            z-index: 999;
+
+            display: none;
+
+        }
+
+
+        .history-overlay.show {
+            display: block;
+        }
+
     </style>
+
+</head>
+
+
+<body>
+
+
 <div class="calculator">
 
-   <div class="top-icons">
-        <button class="circle">☰</button>
-    
-        <button class="circle" onclick="togglePopup()">🧮</button>
-        
-    </div>
-   <div class="popup" id="popupMenu">
-        <a href="index2.html">
-        <div class="popup-item">~ Basic</div>
-        </a>
-        <a href="index.html">
-<div class="popup-item">f(x) Scientific</div>
-        </a>
-<div class="divider"></div>
-<a href="index3.html">
-<div class="popup-item">⇄ convert</div>
-</a>
+
+    <!-- TOP ICONS -->
+
+    <div class="top-icons">
+
+
+        <!-- HISTORY -->
+
+        <button
+            class="circle"
+            id="historyButton"
+            type="button">
+
+            ☰
+
+        </button>
+
+
+        <!-- CALCULATOR MENU -->
+
+        <button
+            class="circle"
+            onclick="togglePopup()">
+
+            🧮
+
+        </button>
+
+
     </div>
 
-    <div class="display">
-        <span>0</span>
+
+    <!-- POPUP MENU -->
+
+    <div class="popup"
+         id="popupMenu">
+
+
+        <a href="index2.html">
+
+            <div class="popup-item">
+
+                ~ Basic
+
+            </div>
+
+        </a>
+
+
+        <a href="index.html">
+
+            <div class="popup-item">
+
+                f(x) Scientific
+
+            </div>
+
+        </a>
+
+
+        <div class="divider"></div>
+
+
+        <a href="index3.html">
+
+            <div class="popup-item">
+
+                ⇄ convert
+
+            </div>
+
+        </a>
+
+
     </div>
+
+
+    <!-- DISPLAY -->
+
+    <div class="display">
+
+        <span id="display">
+
+            0
+
+        </span>
+
+    </div>
+
+
+    <!-- BUTTONS -->
 
     <div class="buttons">
 
-<div class="normal">
-        <button class="gray wide">⌫</button>
-        <button class="gray wide">AC</button>
-        <button class="gray wide">%</button>
-        <button class="orange">÷</button>
+        <div class="normal">
 
-        <button>7</button>
-        <button>8</button>
-        <button>9</button>
-        <button class="orange">×</button>
 
-        <button>4</button>
-        <button>5</button>
-        <button>6</button>
-        <button class="orange">−</button>
+            <button class="gray wide">
 
-        <button>1</button>
-        <button>2</button>
-        <button>3</button>
-        <button class="orange">+</button>
+                ⌫
 
-        <button>±</button>
-        <button>0</button>
-        <button>.</button>
-        <button class="orange">=</button>
-</div>
+            </button>
+
+
+            <button class="gray wide">
+
+                AC
+
+            </button>
+
+
+            <button class="gray wide">
+
+                %
+
+            </button>
+
+
+            <button class="orange">
+
+                ÷
+
+            </button>
+
+
+            <button>
+
+                7
+
+            </button>
+
+
+            <button>
+
+                8
+
+            </button>
+
+
+            <button>
+
+                9
+
+            </button>
+
+
+            <button class="orange">
+
+                ×
+
+            </button>
+
+
+            <button>
+
+                4
+
+            </button>
+
+
+            <button>
+
+                5
+
+            </button>
+
+
+            <button>
+
+                6
+
+            </button>
+
+
+            <button class="orange">
+
+                −
+
+            </button>
+
+
+            <button>
+
+                1
+
+            </button>
+
+
+            <button>
+
+                2
+
+            </button>
+
+
+            <button>
+
+                3
+
+            </button>
+
+
+            <button class="orange">
+
+                +
+
+            </button>
+
+
+            <button>
+
+                ±
+
+            </button>
+
+
+            <button>
+
+                0
+
+            </button>
+
+
+            <button>
+
+                .
+
+            </button>
+
+
+            <button class="orange">
+
+                =
+
+            </button>
+
+
+        </div>
 
     </div>
 
-</div>
-<script>
-        function togglePopup(){
-            document.getElementById("popupMenu").classList.toggle("show");
 
-        }
-        //close when clicking outside
-        document.addEventListener('click',function(e){
-            if(!e.target.closest('.circle')
-        && !e.target.closest('.popup')) {
-    document.getElementById("popupMenu").classList.remove("show");
-}
-} );
-    </script>
+</div>
+
+
+<!-- HISTORY OVERLAY -->
+
+<div class="history-overlay"
+     id="historyOverlay">
+</div>
+
+
+<!-- HISTORY PANEL -->
+
+<div class="history-panel"
+     id="historyPanel">
+
+
+    <div class="history-header">
+
+        <h2>
+            History
+        </h2>
+
+
+        <button
+            id="closeHistory"
+            type="button">
+
+            ✕
+
+        </button>
+
+    </div>
+
+
+    <button
+        id="clearHistory"
+        type="button">
+
+        Clear History
+
+    </button>
+
+
+    <div id="historyList">
+
+        <p class="no-history">
+
+            No calculations yet
+
+        </p>
+
+    </div>
+
+
+</div>
+
+
+<script src="pop.js"></script>
+
+<script src="basic.js"></script>
+
 
 </body>
+
 </html>
